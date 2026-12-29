@@ -26,7 +26,7 @@ def initialize_index() -> bool:
 # Display an answer's source files and pages.
 def show_sources(sources: list[dict]) -> None:
     if sources:
-        with st.expander("Sources"):
+        with st.expander("📚 Sources"):
             for source in sources:
                 st.write(f'{source["source_file"]}, page {source["page"]}')
 
@@ -44,13 +44,45 @@ except Exception:
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
+with st.sidebar:
+    st.header("⚡ Topics")
+    for topic in (
+        "Electrical basics and formulas",
+        "Protection devices",
+        "Troubleshooting",
+        "Preventive maintenance",
+        "Safety and LOTO",
+        "UPS, DG and changeover",
+        "Cables and load calculations",
+        "Power factor and energy saving",
+    ):
+        st.markdown(f"- {topic}")
+    if st.button("🗑️ Clear chat"):
+        st.session_state.messages = []
+
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
         if message["role"] == "assistant":
             show_sources(message.get("sources", []))
 
-if question := st.chat_input("Ask about the electrical documents"):
+selected_question = None
+if not st.session_state.messages:
+    st.subheader("💬 Try an example")
+    examples = (
+        "What is the purpose of a circuit breaker?",
+        "What should a preventive maintenance checklist include?",
+        "Power factor kya hota hai?",
+        "UPS aur DG mein kya difference hai?",
+    )
+    columns = st.columns(2)
+    for index, example in enumerate(examples):
+        if columns[index % 2].button(example, key=f"example_{index}"):
+            selected_question = example
+
+typed_question = st.chat_input("Ask about the electrical documents")
+question = typed_question or selected_question
+if question:
     st.session_state.messages.append({"role": "user", "content": question})
     with st.chat_message("user"):
         st.markdown(question)
