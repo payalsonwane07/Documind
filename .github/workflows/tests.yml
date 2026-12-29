@@ -12,4 +12,4 @@ jobs:
           python-version: "3.11"
       # Keep CI light: tests must only need these (no torch / sentence-transformers / OpenAI calls).
       - run: pip install pymupdf numpy pytest
-      - run: pytest -q
+      - run: python -m pytest -q
