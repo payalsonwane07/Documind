@@ -1,3 +1,4 @@
+live link: https://documind-ps.streamlit.app/
 # DocuMind: Electrical Maintenance & Safety Assistant
 
 DocuMind is a chat-only assistant for facility teams. It retrieves passages from the electrical documents in `documents/` and uses them to answer questions in English, Hindi, or Hinglish. The chat displays source file names and page numbers.
