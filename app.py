@@ -59,6 +59,10 @@ with st.sidebar:
         st.markdown(f"- {topic}")
     if st.button("🗑️ Clear chat"):
         st.session_state.messages = []
+    st.header("🕘 History")
+    for message in st.session_state.messages:
+        if message["role"] == "user":
+            st.text(message["content"])
 
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
